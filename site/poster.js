@@ -14,6 +14,15 @@
   const pink = '#a02768';
   const fonts = '"Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif';
   const nameKey = 'bandori-card-top-five:poster-name';
+  // Use a different frame when the first pose includes an exasperation mark.
+  const posterChibiPoses = {
+    3: [104, 672, 230, 316],
+    9: [78, 652, 291, 372],
+    22: [74, 626, 244, 373],
+    23: [71, 615, 254, 384],
+    27: [50, 643, 266, 347],
+    28: [491, 184, 272, 350]
+  };
 
   function rectangle(ctx, x, y, w, h, radius, color) {
     ctx.fillStyle = color;
@@ -135,7 +144,7 @@
     const jobs = rows.flatMap((row, index) => {
       const y = rowStart + rowHeight * index;
       const id = String(row.member.id).padStart(3, '0');
-      const source = window.BANDORI_CHIBI[row.member.id];
+      const source = posterChibiPoses[row.member.id] ?? window.BANDORI_CHIBI[row.member.id];
       return [
         {
           urls: ['./media/chibi/' + id + '.png'],
