@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf7f9">
+  <meta name="description" content="选乐队、挑角色，收藏你的 BanG Dream! 心动卡面 Top 5。">
+  <title>心动卡面 · BanG Dream! 卡面榜</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./catalog.js"></script>
+  <script defer src="./poster.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-bar wrap">
+      <a class="brand" href="#" aria-label="心动卡面首页">
+        <span class="brand-icon" aria-hidden="true">✦</span>
+        <span><b>心动卡面</b><small>BANDORI CARD CLUB</small></span>
+      </a>
+      <div class="header-actions">
+        <a class="my-link" href="#ranking"><span aria-hidden="true">♡</span> 我的 Top 5</a>
+        <button class="share-button" id="poster-shortcut" type="button"><span aria-hidden="true">✦</span> 分享海报</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow"><span aria-hidden="true">✦</span> BANG DREAM! GIRLS BAND PARTY!</p>
+        <h1>心动卡面 <em>Top 5</em></h1>
+        <p>选一位角色，把最喜欢的五张卡面排成你的个人榜单。</p>
+      </div>
+      <div class="hero-pictures" aria-hidden="true">
+        <div class="hero-panel hero-panel-kasumi"><img src="./art/jp_res001097_after_training.png" alt="" fetchpriority="high"></div>
+        <div class="hero-panel hero-panel-yukina"><img src="./art/jp_res021089_after_training.png" alt="" decoding="async"></div>
+        <div class="hero-panel hero-panel-tomori"><img src="./art/cn_bili_res036001_after_training.png" alt="" decoding="async"></div>
+      </div>
+    </section>
+
+    <section class="pickers" aria-label="选择乐队和角色">
+      <div class="picker">
+        <h2><span class="picker-icon" aria-hidden="true">♫</span> 选择乐队</h2>
+        <div id="bands" class="options bands" role="group" aria-label="乐队"></div>
+      </div>
+      <div class="picker">
+        <h2><span class="picker-icon" aria-hidden="true">✦</span> 选择角色</h2>
+        <div id="characters" class="options characters" role="group" aria-label="角色"></div>
+      </div>
+    </section>
+
+    <section class="ranking" id="ranking" aria-labelledby="ranking-title">
+      <div class="ranking-header">
+        <div class="ranking-icon" aria-hidden="true">♡</div>
+        <div class="ranking-heading">
+          <h2 id="ranking-title">我的 Top 5</h2>
+          <p id="ranking-name"></p>
+        </div>
+        <span class="progress" id="progress">0 / 5</span>
+        <button type="button" id="open-poster" class="share-button">生成分享海报</button>
+      </div>
+      <ol id="rank-list"></ol>
+      <div class="ranking-footer">
+        <p class="ranking-tip" id="ranking-tip">点卡面上的「＋」加入榜单。</p>
+        <button type="button" id="copy" class="text-button" disabled>复制此角色榜单链接</button>
+        <p class="saved" id="saved">榜单自动保存在此浏览器</p>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <section class="gallery" aria-labelledby="gallery-title">
+        <div class="gallery-heading">
+          <div>
+            <p class="eyebrow" id="current-band"></p>
+            <h2 id="gallery-title">卡面图鉴</h2>
+          </div>
+          <span class="result-count" id="results" aria-live="polite"></span>
+        </div>
+        <div class="filter-box">
+          <div class="segmented" id="stages" role="group" aria-label="觉醒状态">
+            <button type="button" data-stage="all" aria-pressed="true">全部卡面</button>
+            <button type="button" data-stage="normal" aria-pressed="false">觉醒前</button>
+            <button type="button" data-stage="after_training" aria-pressed="false">觉醒后</button>
+          </div>
+          <div class="dropdowns">
+            <label class="select"><span class="sr-only">星级</span>
+              <select id="rarity"><option value="all">全部星级</option><option value="5">5 星</option><option value="4">4 星</option><option value="3">3 星</option><option value="2">2 星</option><option value="1">1 星</option></select>
+            </label>
+            <label class="select"><span class="sr-only">属性颜色</span>
+              <select id="attribute"><option value="all">全部属性</option><option value="powerful">红 · Powerful</option><option value="cool">蓝 · Cool</option><option value="pure">绿 · Pure</option><option value="happy">橙 · Happy</option></select>
+            </label>
+          </div>
+        </div>
+        <div id="cards" class="cards"></div>
+        <div id="empty-gallery" class="empty-gallery" hidden>
+          <span aria-hidden="true">✧</span><p>这个组合暂时没有卡面。</p>
+          <button class="outline-button" type="button" id="reset-filters">清除筛选</button>
+        </div>
+        <button type="button" id="more" class="outline-button more" hidden></button>
+      </section>
+
+    </div>
+  </main>
+  <footer class="wrap footer">
+    <a href="https://bestdori.com/info/cards" target="_blank" rel="noopener noreferrer">卡片数据与插画来源：Bestdori!</a>
+    <span>BanG Dream! 同人卡面榜</span>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="art-dialog" aria-labelledby="art-title">
+    <div class="dialog-header">
+      <div><h2 id="art-title"></h2><p id="art-stage"></p></div>
+      <form method="dialog"><button type="submit" class="icon-button close-dialog" aria-label="关闭大图">×</button></form>
+    </div>
+    <div id="full-image" class="full-image"></div>
+    <div class="dialog-footer">
+      <a id="source-card" target="_blank" rel="noopener noreferrer">在 Bestdori 查看</a>
+      <button type="button" id="dialog-pick" class="share-button"></button>
+    </div>
+  </dialog>
+
+  <dialog id="rank-picker" aria-labelledby="rank-picker-title">
+    <div class="dialog-header">
+      <div><h2 id="rank-picker-title"></h2><p id="rank-picker-character"></p></div>
+      <form method="dialog"><button type="submit" class="icon-button close-dialog" aria-label="关闭选卡">×</button></form>
+    </div>
+    <div id="rank-picker-filters"></div>
+    <div id="rank-picker-scroll" class="rank-picker-scroll">
+      <p id="rank-picker-count" class="result-count" role="status"></p>
+      <div id="rank-picker-cards" class="cards rank-picker-cards"></div>
+      <div id="rank-picker-empty" class="empty-gallery" hidden>
+        <p>这个组合暂时没有卡面。</p>
+        <button id="rank-picker-reset" type="button" class="outline-button">清除筛选</button>
+      </div>
+      <button id="rank-picker-more" type="button" class="outline-button more" hidden></button>
+    </div>
+  </dialog>
+
+  <dialog id="poster-dialog" aria-labelledby="poster-title">
+    <div class="dialog-header poster-header">
+      <div><h2 id="poster-title">分享我的 Top 5</h2><p id="poster-count"></p></div>
+      <form method="dialog"><button type="submit" class="icon-button close-dialog" aria-label="关闭海报">×</button></form>
+    </div>
+    <div class="poster-controls">
+      <label for="poster-name">填表人</label>
+      <input id="poster-name" maxlength="24" type="text" placeholder="输入昵称" autocomplete="nickname">
+      <button type="button" class="share-button" id="poster-download" disabled>下载 PNG</button>
+    </div>
+    <fieldset class="poster-roles" id="poster-roles" hidden>
+      <legend>分享角色</legend>
+      <div class="poster-role-options" id="poster-role-options"></div>
+    </fieldset>
+    <div class="poster-preview" id="poster-preview" aria-busy="false">
+      <p id="poster-status" role="status"></p>
+      <canvas id="poster-canvas" aria-label="最喜欢的卡面 Top 5 海报预览" hidden></canvas>
+      <button class="outline-button" id="poster-retry" type="button" hidden>重新加载</button>
+    </div>
+  </dialog>
+</body>
+</html>
